@@ -1,0 +1,49 @@
+:root { color-scheme: light; font-family: Arial, sans-serif; color: #302c27; background: #f7f5ef; }
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.6; }
+.shell { max-width: 1200px; margin: auto; padding-inline: 24px; }
+.masthead { padding: 48px 0 42px; background: #293d39; color: #fffdf6; }
+.masthead h1 { font-family: Georgia, serif; font-size: clamp(2.2rem, 5vw, 3.8rem); margin: 0; line-height: 1.25; }
+.masthead p { margin: 8px 0 0; }
+.eyebrow { color: #e4c693; font-weight: bold; letter-spacing: .04em; }
+.layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; padding-block: 36px 64px; align-items: start; }
+aside { background: #eeece4; padding: 22px; border-radius: 6px; }
+input[type="search"] { width: 100%; padding: 10px 12px; border: 1px solid #bab8ac; border-radius: 4px; background: white; font: inherit; }
+.field-label, summary { font-weight: bold; }
+.hint { margin: 5px 0 16px; font-size: .85rem; color: #6b695e; }
+.highlight-toggle { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.filter { border-top: 1px solid #d4d0c4; padding: 14px 0; }
+summary { cursor: pointer; margin-bottom: 10px; }
+.options { max-height: 210px; overflow-y: auto; margin-top: 8px; }
+.option { display: flex; align-items: baseline; gap: 8px; padding: 3px 0; font-size: .93rem; cursor: pointer; }
+.option[hidden] { display: none; }
+button { font: inherit; cursor: pointer; border-radius: 4px; }
+.secondary { background: transparent; border: 1px solid #6b786f; color: #293d39; padding: 7px 12px; }
+.results-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #d4d0c4; }
+.results-heading h2 { font-family: Georgia, serif; font-size: 1.8rem; margin: 0 0 12px; }
+.results-heading p { color: #6b695e; }
+.poem { padding: 26px 0; border-bottom: 1px solid #d4d0c4; }
+.poem h3 { font-family: Georgia, serif; font-size: 1.45rem; line-height: 1.35; margin: 0; }
+.author { color: #806442; margin: 4px 0 15px; font-weight: bold; }
+.poem-text { white-space: pre-wrap; overflow-wrap: anywhere; font-family: Georgia, serif; line-height: 1.45; }
+.source-poem { white-space: normal; }
+.source-poem p, .source-poem blockquote { margin: 0; }
+.source-poem .footnotes { margin-top: 1em; }
+.source-poem .footnotes h4 { margin: 0 0 .4em; }
+.source-poem .footnotes li { scroll-margin-top: 1em; }
+.note-reference { display: inline-block; font-size: .75em; margin-inline-end: .5em; text-decoration: none; }
+mark { background: #f5d477; color: #302c27; border-radius: 2px; }
+.hide-highlights mark { background: transparent; color: inherit; }
+.poem-item { border-bottom: 1px solid #d4d0c4; }
+.poem-item summary { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; margin: 0; font-weight: normal; }
+.poem-item summary::before { content: "◂"; color: #806442; }
+.poem-item[open] summary::before { content: "▾"; }
+.poem-item-title { flex: 1; font-family: Georgia, serif; font-weight: bold; }
+.poem-item-author { color: #806442; font-size: .9rem; }
+.poem-item-contents { padding: 8px 20px 24px; }
+.collections { font-size: .85rem; color: #6b695e; }
+a { color: #275b4e; }
+.more { margin-top: 24px; background: #293d39; color: white; border: 0; padding: 10px 20px; }
+.empty, #error { color: #785d3b; }
+.footer { border-top: 1px solid #d4d0c4; padding-block: 20px 36px; font-size: .85rem; color: #6b695e; }
+@media (max-width: 700px) { .layout { grid-template-columns: 1fr; gap: 28px; } .masthead { padding-block: 32px; } }

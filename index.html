@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="חיפוש וקריאה בשירה העברית מתוך פרויקט בן־יהודה">
+  <title>שירה עברית עד שנת 1600</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <p class="eyebrow">ארכיון שירה עברית</p>
+      <h1>שירה עברית עד שנת 1600</h1>
+      <p>לגלות, לחפש ולקרוא שירים מתוך אוסף פרויקט בן־יהודה.</p>
+    </div>
+  </header>
+  <main class="shell layout">
+    <aside aria-label="סינון שירים">
+      <label class="field-label" for="query">חיפוש בטקסט</label>
+      <input id="query" type="search" placeholder="מילה או צירוף מילים" autocomplete="off">
+      <p class="hint">החיפוש פועל גם ללא ניקוד.</p>
+      <label class="highlight-toggle"><input id="show-highlights" type="checkbox" checked> הדגשת תוצאות החיפוש</label>
+      <div id="filters"></div>
+      <button id="clear" class="secondary" type="button">ניקוי סינון</button>
+    </aside>
+    <section aria-label="שירים">
+      <div class="results-heading">
+        <h2>השירים</h2>
+        <p id="count" aria-live="polite">טוען את האוסף...</p>
+      </div>
+      <div id="error" role="alert"></div>
+      <div id="results"></div>
+      <button id="more" class="more" type="button" hidden>הצגת שירים נוספים</button>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <p>הטקסטים באדיבות מתנדבי <a href="https://benyehuda.org/">פרויקט בן־יהודה</a>, מתוך מאגר נחלת הכלל.</p>
+    <p>האוסף כולל שירים של יוצרים ששנת פטירתם לפני 1600 מופיעה בפרויקט בן־יהודה. שמות האוספים נלקחו ממבנה האוספים באתר; שירים ללא שיוך מופיעים ללא סיווג.</p>
+    <p id="coverage"></p>
+  </footer>
+</body>
+</html>
