@@ -1,4 +1,4 @@
-import { filterWorks, matchPartRanges, matchRanges, normalize } from "./search.js";
+import { filterByLineCount, filterWorks, matchPartRanges, matchRanges, normalize } from "./search.js";
 import { formatPoem } from "./poem.js";
 
 const query = document.querySelector("#query");
@@ -8,9 +8,13 @@ const results = document.querySelector("#results");
 const more = document.querySelector("#more");
 const clear = document.querySelector("#clear");
 const showHighlights = document.querySelector("#show-highlights");
+const minLines = document.querySelector("#min-lines");
+const maxLines = document.querySelector("#max-lines");
+const lineError = document.querySelector("#line-error");
 let works = [];
 let matching = [];
 let annotated = {};
+let lineCounts = {};
 let visible = 30;
 const selectedAuthors = new Set();
 const selectedCollections = new Set();
@@ -210,11 +214,29 @@ function render() {
 
 function update() {
   visible = 30;
+  const minimum = minLines.value === "" ? null : Number(minLines.value);
+  const maximum = maxLines.value === "" ? null : Number(maxLines.value);
+  const invalid = !minLines.validity.valid || !maxLines.validity.valid ||
+    (minimum !== null && !Number.isSafeInteger(minimum)) ||
+    (maximum !== null && !Number.isSafeInteger(maximum));
+  if (invalid || (minimum !== null && maximum !== null && minimum > maximum)) {
+    lineError.textContent = invalid ? "יש להזין מספרים שלמים שאינם שליליים." : "המספר המזערי חייב להיות קטן מהמספר המרבי או שווה לו.";
+    results.replaceChildren();
+    count.textContent = "";
+    more.hidden = true;
+    return;
+  }
+  lineError.textContent = "";
   matching = filterWorks(works, query.value, selectedAuthors, selectedCollections);
+  if (minimum !== null || maximum !== null) {
+    matching = filterByLineCount(matching, lineCounts, minimum, maximum);
+  }
   render();
 }
 
 query.addEventListener("input", update);
+minLines.addEventListener("input", update);
+maxLines.addEventListener("input", update);
 showHighlights.addEventListener("change", () => {
   results.classList.toggle("hide-highlights", !showHighlights.checked);
 });
@@ -224,6 +246,8 @@ more.addEventListener("click", () => {
 });
 clear.addEventListener("click", () => {
   query.value = "";
+  minLines.value = "";
+  maxLines.value = "";
   selectedAuthors.clear();
   selectedCollections.clear();
   for (const checkbox of filters.querySelectorAll('input[type="checkbox"]')) checkbox.checked = false;
@@ -235,14 +259,20 @@ clear.addEventListener("click", () => {
 });
 
 try {
-  const [response, notesResponse] = await Promise.all([
+  const [response, notesResponse, countsResponse] = await Promise.all([
     fetch("./data/poems.json"),
     fetch("./data/footnotes.json"),
+    fetch("./data/line-counts.json"),
   ]);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   if (!notesResponse.ok) throw new Error(`HTTP ${notesResponse.status}`);
-  const [data, notes] = await Promise.all([response.json(), notesResponse.json()]);
+  if (!countsResponse.ok) throw new Error(`HTTP ${countsResponse.status}`);
+  const [data, notes, counts] = await Promise.all([response.json(), notesResponse.json(), countsResponse.json()]);
+  if (data.works.some((work) => !Number.isSafeInteger(counts[work.id]) || counts[work.id] < 0)) {
+    throw new Error("נתוני מספר השורות אינם מלאים או אינם תקינים");
+  }
   annotated = notes;
+  lineCounts = counts;
   works = data.works;
   const excluded = data.excluded;
   if (excluded) {

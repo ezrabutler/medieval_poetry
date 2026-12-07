@@ -22,6 +22,15 @@
       <input id="query" type="search" placeholder="מילה או צירוף מילים" autocomplete="off">
       <p class="hint">החיפוש פועל גם ללא ניקוד.</p>
       <label class="highlight-toggle"><input id="show-highlights" type="checkbox" checked> הדגשת תוצאות החיפוש</label>
+      <div class="line-filter">
+        <p class="field-label">מספר שורות בשיר</p>
+        <div class="line-inputs">
+          <label for="min-lines">לפחות<input id="min-lines" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label for="max-lines">לכל היותר<input id="max-lines" type="number" min="0" step="1" inputmode="numeric"></label>
+        </div>
+        <p class="hint">כולל טקסט פתיחה ומקור, ללא הכותרת החיצונית והערות שוליים.</p>
+        <p id="line-error" role="alert"></p>
+      </div>
       <div id="filters"></div>
       <button id="clear" class="secondary" type="button">ניקוי סינון</button>
     </aside>

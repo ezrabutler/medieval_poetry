@@ -4,7 +4,7 @@ import { extname, resolve } from "node:path";
 
 const root = resolve(".");
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8" };
-const files = new Set(["/index.html", "/style.css", "/src/app.js", "/src/search.js", "/src/poem.js", "/data/poems.json", "/data/footnotes.json"]);
+const files = new Set(["/index.html", "/style.css", "/src/app.js", "/src/search.js", "/src/poem.js", "/data/poems.json", "/data/footnotes.json", "/data/line-counts.json"]);
 const port = Number(process.env.PORT || 3000);
 createServer(async (req, res) => {
   try {

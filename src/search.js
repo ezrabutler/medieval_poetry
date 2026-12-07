@@ -77,3 +77,10 @@ export function filterWorks(works, query, authors, collections) {
     return !needle || normalize(`${work.title} ${work.author} ${work.text.replace(/&nbsp;/g, " ")}`).includes(needle);
   });
 }
+
+export function filterByLineCount(works, counts, minimum, maximum) {
+  return works.filter((work) =>
+    (minimum === null || counts[work.id] >= minimum) &&
+    (maximum === null || counts[work.id] <= maximum)
+  );
+}

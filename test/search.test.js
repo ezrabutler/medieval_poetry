@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { filterWorks, matchPartRanges, matchRanges } from "../src/search.js";
+import { filterByLineCount, filterWorks, matchPartRanges, matchRanges } from "../src/search.js";
 
 const works = [
   { title: "שיר", author: "יהודה", authorId: "p1", text: "לִבִּי בְמִזְרָח", collections: ["שירי חול"] },
@@ -23,6 +23,14 @@ test("matches any selected author while combining author and collection filters"
 
 test("does not invent classifications for unclassified works", () => {
   assert.deepEqual(filterWorks(works, "", new Set(["p2"]), new Set(["שירי חול"])), []);
+});
+
+test("filters by inclusive minimum and maximum line counts", () => {
+  const poems = [{ id: "1" }, { id: "2" }, { id: "3" }];
+  const counts = { 1: 2, 2: 6, 3: 10 };
+  assert.deepEqual(filterByLineCount(poems, counts, 6, 10), [poems[1], poems[2]]);
+  assert.deepEqual(filterByLineCount(poems, counts, null, 2), [poems[0]]);
+  assert.deepEqual(filterByLineCount(poems, counts, 10, null), [poems[2]]);
 });
 
 test("highlights every match including its Hebrew vowel marks", () => {
