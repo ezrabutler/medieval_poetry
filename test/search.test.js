@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { filterByLineCount, filterWorks, matchPartRanges, matchRanges } from "../src/search.js";
+import { filterByLineCount, filterEligibleWorks, filterWorks, matchPartRanges, matchRanges } from "../src/search.js";
 
 const works = [
   { title: "שיר", author: "יהודה", authorId: "p1", text: "לִבִּי בְמִזְרָח", collections: ["שירי חול"] },
@@ -31,6 +31,18 @@ test("filters by inclusive minimum and maximum line counts", () => {
   assert.deepEqual(filterByLineCount(poems, counts, 6, 10), [poems[1], poems[2]]);
   assert.deepEqual(filterByLineCount(poems, counts, null, 2), [poems[0]]);
   assert.deepEqual(filterByLineCount(poems, counts, 10, null), [poems[2]]);
+});
+
+test("available authors reflect the combined text and line-count filters", () => {
+  const poems = works.map((work, index) => ({ ...work, id: String(index) }));
+  const counts = { 0: 3, 1: 6, 2: 5 };
+  const authors = (query, minimum, maximum) => new Set(
+    filterEligibleWorks(poems, query, counts, minimum, maximum).map((work) => work.authorId)
+  );
+  assert.deepEqual(authors("", 2, 5), new Set(["p1", "p2"]));
+  assert.deepEqual(authors("במזרח", 2, 5), new Set(["p1"]));
+  assert.deepEqual(authors("שחר", 2, 5), new Set());
+  assert.deepEqual(authors("", null, null), new Set(["p1", "p2"]));
 });
 
 test("highlights every match including its Hebrew vowel marks", () => {

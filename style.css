@@ -1,5 +1,6 @@
 :root { color-scheme: light; font-family: Arial, sans-serif; color: #302c27; background: #f7f5ef; }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; line-height: 1.6; }
 .shell { max-width: 1200px; margin: auto; padding-inline: 24px; }
 .masthead { padding: 48px 0 42px; background: #293d39; color: #fffdf6; }
@@ -28,6 +29,12 @@ button { font: inherit; cursor: pointer; border-radius: 4px; }
 .results-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #d4d0c4; }
 .results-heading h2 { font-family: Georgia, serif; font-size: 1.8rem; margin: 0 0 12px; }
 .results-heading p { color: #6b695e; }
+.analyzed { margin-bottom: 30px; padding: 18px 20px; background: #eeece4; border-radius: 6px; }
+.analyzed h2 { font-family: Georgia, serif; margin: 0; font-size: 1.4rem; }
+.analyzed p { margin: 8px 0 0; }
+.analyzed p:empty, .analyzed ul:empty { display: none; }
+.analyzed ul { margin: 8px 0 0; padding-inline-start: 22px; }
+.analyzed li { margin-block: 4px; }
 .poem { padding: 26px 0; border-bottom: 1px solid #d4d0c4; }
 .poem h3 { font-family: Georgia, serif; font-size: 1.45rem; line-height: 1.35; margin: 0; }
 .author { color: #806442; margin: 4px 0 15px; font-weight: bold; }
@@ -48,8 +55,40 @@ mark { background: #f5d477; color: #302c27; border-radius: 2px; }
 .poem-item-author { color: #806442; font-size: .9rem; }
 .poem-item-contents { padding: 8px 20px 24px; }
 .collections { font-size: .85rem; color: #6b695e; }
+.workspace-link { display: inline-block; margin: 12px 0; padding: 8px 14px; border-radius: 4px; background: #293d39; color: white; text-decoration: none; }
+.workspace-link:hover { background: #405951; }
+.source-link { display: block; font-size: .9rem; }
+.workspace { padding-block: 36px 64px; }
+.workspace h2 { font-family: Georgia, serif; margin-bottom: 0; }
+.workspace-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.workspace-panel { min-width: 0; background: #eeece4; padding: 20px; border-radius: 6px; }
+.workspace textarea, .workspace input[type="text"] { width: 100%; padding: 10px; font: inherit; border: 1px solid #bab8ac; border-radius: 4px; }
+.workspace textarea { min-height: 200px; resize: vertical; }
+.translation-preview { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 2em; background: #fff; padding: 10px; margin-block: 8px; }
+.workspace-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 12px; }
+.workspace-list { padding-inline-start: 24px; }
+.workspace-list li { margin-block: 8px; }
+.workspace-list button { margin-inline-start: 8px; }
+.pairing-words { padding-inline-start: 24px; }
+.pairing-word { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.pairing-word label { flex: 1 1 240px; }
+.pairing-word input { display: block; margin-top: 4px; }
+.pair-0 { background: #f5d477; }
+.pair-1 { background: #add9b3; }
+.pair-2 { background: #b6d7ef; }
+.pair-3 { background: #e6bed5; }
+.workspace-status { min-height: 1.6em; color: #785d3b; }
+.workspace-error { color: #a13727; }
+.tanakh-search { margin-block: 24px; padding: 20px; background: #eeece4; border-radius: 6px; }
+.tanakh-search form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+.tanakh-search input[type="search"] { flex: 1 1 180px; width: auto; }
+.tanakh-search select { font: inherit; padding: 7px; }
+.tanakh-results { padding-inline-start: 24px; }
+.tanakh-results li { margin-block: 14px; }
+.tanakh-results p { margin: 3px 0; font-family: Georgia, serif; }
+.tanakh-translation { white-space: pre-wrap; }
 a { color: #275b4e; }
 .more { margin-top: 24px; background: #293d39; color: white; border: 0; padding: 10px 20px; }
 .empty, #error { color: #785d3b; }
 .footer { border-top: 1px solid #d4d0c4; padding-block: 20px 36px; font-size: .85rem; color: #6b695e; }
-@media (max-width: 700px) { .layout { grid-template-columns: 1fr; gap: 28px; } .masthead { padding-block: 32px; } }
+@media (max-width: 700px) { .layout, .workspace-columns { grid-template-columns: 1fr; gap: 28px; } .masthead { padding-block: 32px; } }

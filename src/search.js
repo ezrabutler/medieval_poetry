@@ -1,7 +1,7 @@
 export function normalize(value) {
   return value.normalize("NFD")
     .replace(/[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]/g, "")
-    .replace(/[\u200e\u200f\u202a-\u202e]/g, "")
+    .replace(/[\u200c-\u200f\u202a-\u202e]/g, "")
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();
@@ -18,7 +18,7 @@ export function matchRanges(text, query) {
     const end = start + match[0].length;
     const part = match[0].normalize("NFD")
       .replace(/[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]/g, "")
-      .replace(/[\u200e\u200f\u202a-\u202e]/g, "");
+      .replace(/[\u200c-\u200f\u202a-\u202e]/g, "");
     for (const character of part) {
       if (/\s/u.test(character)) {
         if (!normalized) continue;
@@ -83,4 +83,11 @@ export function filterByLineCount(works, counts, minimum, maximum) {
     (minimum === null || counts[work.id] >= minimum) &&
     (maximum === null || counts[work.id] <= maximum)
   );
+}
+
+export function filterEligibleWorks(works, query, counts, minimum, maximum) {
+  const eligible = filterWorks(works, query, new Set(), new Set());
+  return minimum === null && maximum === null
+    ? eligible
+    : filterByLineCount(eligible, counts, minimum, maximum);
 }

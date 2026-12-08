@@ -1,52 +1,60 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="חיפוש וקריאה בשירה העברית מתוך פרויקט בן־יהודה">
-  <title>שירה עברית עד שנת 1600</title>
+  <meta name="description" content="Search and read Hebrew poetry from Project Ben-Yehuda">
+  <title>Hebrew Poetry Before 1600</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="src/app.js"></script>
 </head>
 <body>
   <header class="masthead">
     <div class="shell">
-      <p class="eyebrow">ארכיון שירה עברית</p>
-      <h1>שירה עברית עד שנת 1600</h1>
-      <p>לגלות, לחפש ולקרוא שירים מתוך אוסף פרויקט בן־יהודה.</p>
+      <p class="eyebrow">Hebrew poetry archive</p>
+      <h1>Hebrew Poetry Before 1600</h1>
+      <p>Discover, search, and read poems from Project Ben-Yehuda.</p>
     </div>
   </header>
-  <main class="shell layout">
-    <aside aria-label="סינון שירים">
-      <label class="field-label" for="query">חיפוש בטקסט</label>
-      <input id="query" type="search" placeholder="מילה או צירוף מילים" autocomplete="off">
-      <p class="hint">החיפוש פועל גם ללא ניקוד.</p>
-      <label class="highlight-toggle"><input id="show-highlights" type="checkbox" checked> הדגשת תוצאות החיפוש</label>
+  <main id="browse" class="shell layout">
+    <aside aria-label="Filter poems">
+      <label class="field-label" for="query">Search text</label>
+      <input id="query" type="search" placeholder="Word or phrase" autocomplete="off" dir="auto">
+      <p class="hint">Search works with or without Hebrew vowel marks.</p>
+      <label class="highlight-toggle"><input id="show-highlights" type="checkbox" checked> Highlight search results</label>
       <div class="line-filter">
-        <p class="field-label">מספר שורות בשיר</p>
+        <p class="field-label">Poem length in lines</p>
         <div class="line-inputs">
-          <label for="min-lines">לפחות<input id="min-lines" type="number" min="0" step="1" inputmode="numeric"></label>
-          <label for="max-lines">לכל היותר<input id="max-lines" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label for="min-lines">Minimum<input id="min-lines" type="number" min="0" step="1" inputmode="numeric" disabled></label>
+          <label for="max-lines">Maximum<input id="max-lines" type="number" min="0" step="1" inputmode="numeric" disabled></label>
         </div>
-        <p class="hint">כולל טקסט פתיחה ומקור, ללא הכותרת החיצונית והערות שוליים.</p>
+        <p class="hint">Includes introductory and source text; excludes the separate title and footnotes.</p>
         <p id="line-error" role="alert"></p>
       </div>
       <div id="filters"></div>
-      <button id="clear" class="secondary" type="button">ניקוי סינון</button>
+      <p id="filter-save-status" class="hint" role="status">Loading saved filters...</p>
+      <button id="retry-filters" class="secondary" type="button" hidden>Retry</button>
+      <button id="clear" class="secondary" type="button" disabled>Clear filters</button>
     </aside>
-    <section aria-label="שירים">
+    <section aria-label="Poems">
+      <section id="analyzed" class="analyzed" aria-labelledby="analyzed-heading">
+        <h2 id="analyzed-heading">Analyzed Poems</h2>
+        <p id="analyzed-status" role="status">Loading analyzed poems...</p>
+        <ul id="analyzed-list"></ul>
+      </section>
       <div class="results-heading">
-        <h2>השירים</h2>
-        <p id="count" aria-live="polite">טוען את האוסף...</p>
+        <h2>Poems</h2>
+        <p id="count" aria-live="polite">Loading the collection...</p>
       </div>
       <div id="error" role="alert"></div>
       <div id="results"></div>
-      <button id="more" class="more" type="button" hidden>הצגת שירים נוספים</button>
+      <button id="more" class="more" type="button" hidden>Show more poems</button>
     </section>
   </main>
+  <main id="workspace" class="shell workspace" hidden></main>
   <footer class="shell footer">
-    <p>הטקסטים באדיבות מתנדבי <a href="https://benyehuda.org/">פרויקט בן־יהודה</a>, מתוך מאגר נחלת הכלל.</p>
-    <p>האוסף כולל שירים של יוצרים ששנת פטירתם לפני 1600 מופיעה בפרויקט בן־יהודה. שמות האוספים נלקחו ממבנה האוספים באתר; שירים ללא שיוך מופיעים ללא סיווג.</p>
+    <p>Texts are from the public-domain collection, courtesy of <a href="https://benyehuda.org/">Project Ben-Yehuda</a> volunteers.</p>
+    <p>The collection includes poems by authors whose death before 1600 is recorded by Project Ben-Yehuda. Collection names come from the source; poems without an association are unclassified.</p>
     <p id="coverage"></p>
   </footer>
 </body>

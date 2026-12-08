@@ -1,0 +1,18 @@
+{
+  "name": "medieval-poetry",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "keep_vars": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "medieval-poetry",
+      "database_id": "651e2ff7-fe76-4349-be71-42437a25a922"
+    }
+  ]
+}
